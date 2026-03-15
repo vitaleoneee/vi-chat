@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Local apps
     "vi_chat.apps.chat",
+    "vi_chat.apps.users",
 ]
 
 MIDDLEWARE = [
