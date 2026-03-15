@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Home{% endblock %}
+{% block title %}ViChat{% endblock %}
 
 {% block content %}
     <nav class="navbar">
@@ -24,9 +24,38 @@
         <div class="d-flex flex-column align-items-center justify-content-center mt-5">
             <h1 hx-get="{% url 'chat:greeting-random' %}?name={{ request.user.username }}"
                 hx-trigger="load"
-                hx-swap="innerHTML">
+                hx-swap="innerHTML"
+                class="greeting">
             </h1>
-            <h2></h2>
+
+            <div id="ai-answer">
+            </div>
+
+            <div id="loading" class="htmx-indicator">
+                Loading...
+            </div>
+
+            <form class="chat-form mt-3"
+                  hx-post="{% url 'chat:prompt-service' %}"
+                  hx-trigger="submit"
+                  hx-target="#ai-answer"
+                  hx-swap="outerHTML"
+                  hx-indicator="#loading">
+                {% csrf_token %}
+                <div class="chat-input-wrapper">
+                    <textarea class="chat-textarea"
+                              name="prompt"
+                              placeholder="Type your message..."
+                              rows="1"></textarea>
+                    <button type="submit" class="chat-btn-send">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </form>
         </div>
     </main>
 {% endblock content %}

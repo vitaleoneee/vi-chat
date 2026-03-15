@@ -131,3 +131,78 @@ body {
     color: #111;
     text-underline-offset: 2px;
 }
+
+.greeting {
+    font-size: 32px;
+    font-weight: 300;
+    color: #111;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+.chat-form {
+    width: 100%;
+    max-width: 600px;
+}
+
+.chat-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    border: 0.5px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0;
+    padding: 12px;
+    transition: border-color 0.15s;
+    gap: 12px;
+}
+
+.chat-input-wrapper:focus-within {
+    border-color: #111;
+}
+
+.chat-textarea {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: #111;
+    resize: none;
+    box-shadow: none;
+    overflow: hidden;
+    max-height: 200px;
+    line-height: 1.5;
+    padding: 0;
+}
+
+.chat-textarea:focus {
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.chat-textarea::placeholder {
+    color: #aaa;
+}
+
+.chat-btn-send {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s;
+    flex-shrink: 0;
+}
+
+.chat-btn-send:hover {
+    color: #111;
+}
+
+.chat-btn-send:active {
+    color: #555;
+}
