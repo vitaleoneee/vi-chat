@@ -28,26 +28,32 @@
                 class="greeting">
             </h1>
 
-            <div id="ai-answer">
+            <div id="loading" class="htmx-indicator loading-indicator">
+                <span class="loading-dots">
+                    <span class="loading-text">thinking</span>
+                    <span class="loading-cursor">_</span>
+                </span>
             </div>
 
-            <div id="loading" class="htmx-indicator">
-                Loading...
+            <div id="greeting">
             </div>
 
             <form class="chat-form mt-3"
                   hx-post="{% url 'chat:prompt-service' %}"
                   hx-trigger="submit"
-                  hx-target="#ai-answer"
-                  hx-swap="outerHTML"
+                  hx-target="#greeting"
+                  hx-swap="innerHTML"
                   hx-indicator="#loading">
                 {% csrf_token %}
-                <div class="chat-input-wrapper">
-                    <textarea class="chat-textarea"
-                              name="prompt"
-                              placeholder="Type your message..."
-                              rows="1"></textarea>
-                    <button type="submit" class="chat-btn-send">
+                <div x-data="{ text: '' }"
+                     class="chat-input-wrapper">
+                <textarea x-model="text"
+                          class="chat-textarea"
+                          name="prompt"
+                          placeholder="Type your message..."
+                          rows="1"></textarea>
+                    <button :disabled="!text.trim()"
+                            type="submit" class="chat-btn-send">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2">
                             <line x1="22" y1="2" x2="11" y2="13"></line>
