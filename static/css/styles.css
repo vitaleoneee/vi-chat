@@ -91,3 +91,43 @@ body {
     color: #111;
     text-underline-offset: 2px;
 }
+
+.navbar {
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.15);
+    padding: 10px 0;
+}
+
+.navbar-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: #111;
+}
+
+.navbar .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    background: transparent;
+    border: 0.5px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0;
+    padding: 6px 14px;
+}
+
+.navbar .btn:hover {
+    color: #111;
+    border-color: rgba(0, 0, 0, 0.4);
+    background: transparent;
+}
+
+.navbar-username {
+    border-right: black solid 1px;
+    padding-right: 16px;
+}
+
+.navbar-link {
+    color: #111;
+    text-underline-offset: 2px;
+}
