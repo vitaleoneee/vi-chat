@@ -43,6 +43,9 @@ INSTALLED_APPS = [
     # Local apps
     "vi_chat.apps.chat",
     "vi_chat.apps.users",
+    # Third-party apps
+    "allauth",
+    "allauth.account",
 ]
 
 MIDDLEWARE = [
@@ -53,6 +56,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # Allauth middleware
+    "allauth.account.middleware.AccountMiddleware",
 ]
 
 ROOT_URLCONF = "vi_chat.urls"
@@ -105,6 +110,14 @@ AUTH_PASSWORD_VALIDATORS = [
         "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
+
+AUTHENTICATION_BACKENDS = [
+    "allauth.account.auth_backends.AuthenticationBackend",
+]
+
+ACCOUNT_EMAIL_VERIFICATION = "none"  # disables email confirmation
+ACCOUNT_SIGNUP_FIELDS = ["username*", "password1*", "password2*"]  # registration fields
+ACCOUNT_LOGIN_METHODS = ["username"]  # login by username
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
