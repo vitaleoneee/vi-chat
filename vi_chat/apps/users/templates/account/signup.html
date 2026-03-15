@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="d-flex flex-column align-items-center justify-content-center min-vh-100">
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                <legend class="auth-title">Register</legend>
+                {{ form|crispy }}
+                <button type="submit" class="btn auth-btn w-100 mt-3">
+                    Create Account
+                </button>
+                <p class="auth-footer">
+                    Already have an account? <a href="{% url 'account_login' %}">Sign in</a>
+                </p>
+            </form>
+        </div>
+    </div>
+{% endblock content %}
